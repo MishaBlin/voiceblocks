@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"voiceblocks_bridge","version":"0.2.0","name":"Voice Blocks Bridge","description":"Discord-triggered terrain removal for integrated Minecraft servers.","environment":"*","entrypoints":{"main":["local.voiceblocks.VoiceBlocksMod"]},"depends":{"fabricloader":">=0.18.4","minecraft":"26.3","java":">=25","fabric-api":"*"}}

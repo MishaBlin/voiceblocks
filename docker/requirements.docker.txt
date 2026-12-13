@@ -1,0 +1,8 @@
+# Runtime dependencies. Approved Pycord PR #3159 wheel is supplied locally.
+py-cord[voice] @ file:///app/vendor/py_cord-2.8.2.dev168+g673a315f9-py3-none-any.whl
+davey==0.1.6
+PyNaCl==1.6.2
+pymorphy3==2.0.6
+pymorphy3-dicts-ru==2.4.417150.4580142
+RapidFuzz==3.14.3
+pytest==8.4.2

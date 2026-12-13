@@ -1,0 +1,17 @@
+# Allowlist: secrets, host configs, logs and backup folders never enter build context.
+**
+!docker/
+!docker/requirements.docker.txt
+!voiceblocks/
+!voiceblocks/**
+!tests/
+!tests/**
+!config/
+!config/commands.json
+!config/matching.json
+!vendor/
+!vendor/py_cord-2.8.2.dev168+g673a315f9-py3-none-any.whl
+!minecraft-mod/
+!minecraft-mod/build.gradle
+!minecraft-mod/settings.gradle
+!minecraft-mod/src/**

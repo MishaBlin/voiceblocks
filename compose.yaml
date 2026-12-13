@@ -1,0 +1,43 @@
+services:
+  voicebot:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: block-voice-bot:local
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    user: "10001:10001"
+    security_opt: [no-new-privileges:true]
+    cpus: 4
+    pids_limit: 128
+    environment:
+      TOKEN_FILE: /run/secrets/discord_token
+      CONFIG_FILE: /config/config.json
+      COMMANDS_FILE: /config/commands.json
+      MODEL_ROOT: /models
+      STATE_DIR: /state
+      BRIDGE_BIND: 0.0.0.0
+    ports:
+      - "127.0.0.1:8765:8765"
+    secrets:
+      - discord_token
+    volumes:
+      - ./config/config.json:/config/config.json:ro
+      - ./config/commands.json:/config/commands.json:ro
+      - ./config/matching.json:/config/matching.json:ro
+      - ./models:/models:ro
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,mode=1777
+      - /state:rw,noexec,nosuid,size=16m,uid=10001,gid=10001,mode=0700
+    stop_grace_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+    # Discord uses outbound UDP; the Minecraft WebSocket is Windows-loopback only.
+secrets:
+  discord_token:
+    file: ./token
