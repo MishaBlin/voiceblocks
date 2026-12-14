@@ -36,7 +36,7 @@ public final class VoiceBlocksMod implements ModInitializer {
     private volatile Session current;
     private Config config;
     private Map<String, Set<Block>> groups;
-    private final Map<String, EntityType<?>> mobGroups = new HashMap<>();
+    private final Map<String, Set<EntityType<?>>> mobGroups = new HashMap<>();
 
     static final class Config {
         String websocketUrl = "ws://127.0.0.1:8765/ws";
@@ -87,11 +87,19 @@ public final class VoiceBlocksMod implements ModInitializer {
         Map<String, Set<Block>> result = new HashMap<>();
         for (JsonElement raw : definitions.getAsJsonArray("voiceCommands")) {
             JsonObject entry = raw.getAsJsonObject();
-            if (entry.has("mob")) {
-                Identifier key = Identifier.parse(entry.get("mob").getAsString());
-                if (BuiltInRegistries.ENTITY_TYPE.containsKey(key) && EventRules.allowedMob(key.toString()))
-                    mobGroups.put("mob_" + key, BuiltInRegistries.ENTITY_TYPE.getValue(key));
-                else LOG.warn("Unknown or protected mob skipped: {}", key);
+            if (entry.has("mobs")) {
+                List<String> ids = new ArrayList<>();
+                for (JsonElement id : entry.getAsJsonArray("mobs")) ids.add(id.getAsString());
+                String group = entry.has("id") ? entry.get("id").getAsString()
+                    : ids.size() == 1 ? "mob_" + ids.get(0) : "mobs_" + groupId(ids).substring("blocks_".length());
+                Set<EntityType<?>> types = new HashSet<>();
+                for (String id : ids) {
+                    Identifier key = Identifier.parse(id);
+                    if (BuiltInRegistries.ENTITY_TYPE.containsKey(key) && EventRules.allowedMob(key.toString()))
+                        types.add(BuiltInRegistries.ENTITY_TYPE.getValue(key));
+                    else LOG.warn("Unknown or protected mob skipped: {}", key);
+                }
+                if (!types.isEmpty() && mobGroups.put(group, Set.copyOf(types)) != null) throw new IOException("Duplicate group");
                 continue;
             }
             SortedSet<String> ids = new TreeSet<>();
@@ -200,7 +208,7 @@ public final class VoiceBlocksMod implements ModInitializer {
             send(r);
             LOG.info("VoiceBlocks event completed: {} removed", batch.removed);
         }
-        void removeMobs(EntityType<?> type, Batch batch) {
+        void removeMobs(Set<EntityType<?>> types, Batch batch) {
             Set<UUID> seenMobs = new HashSet<>();
             int r = config.radius;
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
@@ -209,7 +217,7 @@ public final class VoiceBlocksMod implements ModInitializer {
                 AABB area = new AABB(p.getX() - r, level.getMinY(), p.getZ() - r,
                         p.getX() + r + 1, level.getMaxY() + 1, p.getZ() + r + 1);
                 for (Mob mob : level.getEntitiesOfClass(Mob.class, area,
-                        m -> m.getType() == type && m.isAlive() && area.contains(m.position()))) {
+                        m -> types.contains(m.getType()) && m.isAlive() && area.contains(m.position()))) {
                     if (EventRules.rollOnce(seenMobs, mob.getUUID(), level.getRandom()::nextBoolean)) {
                         mob.discard();
                         batch.removed++;
@@ -227,9 +235,9 @@ public final class VoiceBlocksMod implements ModInitializer {
                 Event event = incoming.poll(); if (event == null) break;
                 if (!runId.equals(event.run)) continue;
                 Batch batch = new Batch(event.id);
-                EntityType<?> mob = mobGroups.get(event.group);
-                if (mob != null) {
-                    removeMobs(mob, batch);
+                Set<EntityType<?>> mobs = mobGroups.get(event.group);
+                if (mobs != null) {
+                    removeMobs(mobs, batch);
                     result(batch);
                     continue;
                 }
