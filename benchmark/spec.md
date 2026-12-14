@@ -111,7 +111,7 @@ Create one fixed dataset. Every pipeline is tested on the same audio.
 
 ### Vocabulary coverage
 
-The full production vocabulary: **261 trigger groups, 594 triggers**
+The full production vocabulary: **254 trigger groups, 440 triggers**
 (including multiword triggers) from `config/commands.json`.
 
 - Every trigger is spoken clean by at least two different speakers.
@@ -257,7 +257,7 @@ Candidates, in order:
      as in the closing paragraph below. Reference only — detection
      approach is identical to the Stage-1 winner.
    - **2b. sherpa native keyword spotting:** `KeywordSpotter` with a
-     keywords file built from all 594 triggers (`sherpa-onnx-cli
+     keywords file built from all 440 triggers (`sherpa-onnx-cli
      text2token --tokens-type bpe --bpe-model bpe.model`), emission on
      keyword trigger instead of post-hoc text matching. This is the
      sherpa analogue of pipeline 1D, and the only Stage-2 pipeline that
@@ -272,7 +272,7 @@ Candidates, in order:
    > RU ASR transducer must be repurposed; its API accepts plain
    > encoder/decoder/joiner + `bpe.model` + `tokens.txt`, but KWS-trained
    > behaviour is not guaranteed), the fp32 encoder is 261 MB (prefer
-   > INT8), and a 594-keyword beam may prune true paths at the default
+   > INT8), and a 440-keyword beam may prune true paths at the default
    > `max_active_paths=4`. Per-keyword threshold/boosting is inherent to
    > KWS triggering, not the Section 5 stability-window ablation — but
    > report any sweep against the same ≤1/hour budget.

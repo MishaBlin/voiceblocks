@@ -87,8 +87,8 @@
       "mobs": ["minecraft:creeper"]
     },
     {
-      "triggers": ["эндермен", "эндер мен", "странник края", "эндерман", "эндермит"],
-      "mobs": ["minecraft:enderman", "minecraft:endermite"]
+      "triggers": ["эндермен", "эндер мен", "странник края", "эндерман"],
+      "mobs": ["minecraft:enderman"]
     },
     {
       "triggers": ["гаст", "гастов"],
@@ -2330,6 +2330,7 @@
       "triggers": ["зловещий флаг", "зловещий баннер"],
       "blocks": ["minecraft:ominous_banner"]
     },
-    { "triggers": ["барьер"], "blocks": ["minecraft:barrier"] }
+    { "triggers": ["барьер"], "blocks": ["minecraft:barrier"] },
+    { "triggers": ["эндермит"], "mobs": ["minecraft:endermite"] }
   ]
 }
