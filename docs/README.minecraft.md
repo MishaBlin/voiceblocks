@@ -83,6 +83,17 @@ even if players overlap. Removal drops no loot. Pets, named mobs and villagers
 count; players and the Ender Dragon never do. «Шалкер» means the mob;
 «шалкеровый ящик» means the block.
 
+## Realtime voice commands
+
+With `"realtime": true` in `config/matching.json`, the bot checks each speaker's
+interim recognition every 100 ms of audio. Two consecutive matching readings
+can trigger an action before the sentence ends. A phrase prefix such as
+«камень» waits for more words or the final result because it could become
+«камень края». Bedrock and fuzzy matches always wait for the final result.
+Repeating a word can trigger another action. A later correction cannot undo
+an action already sent to the game. Set `"realtime": false` and restart the
+bot for final results only.
+
 ## Pipeline test
 
 Run on the Mac with a real Russian speech WAV:

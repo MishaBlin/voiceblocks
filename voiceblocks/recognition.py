@@ -8,10 +8,10 @@ import queue
 import threading
 import time
 import uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Callable
 
-from voiceblocks.matching import CommandMatcher, Match, normalize
+from voiceblocks.matching import CommandMatcher, Match
 
 LOG = logging.getLogger(__name__)
 
@@ -38,6 +38,9 @@ class Speaker:
     utterance_started: float = 0.0
     pending: bool = False
     utterance: int = 0
+    partial_samples: int = 0
+    previous: dict[tuple[str, int], Match] = field(default_factory=dict)
+    emitted: set[tuple[str, int]] = field(default_factory=set)
 
 
 class RecognitionEngine:
@@ -53,6 +56,7 @@ class RecognitionEngine:
                  consent_seconds=600, max_speakers=12):
         self.model = model
         self.matcher = matcher
+        self.realtime = matcher.settings.get("realtime") is True
         self.on_command = on_command
         self.clock = clock
         self.consent_seconds = consent_seconds
@@ -113,26 +117,47 @@ class RecognitionEngine:
         except queue.Full:
             self.dropped += 1
 
-    def _result(self, user_id: int, speaker: Speaker, raw: str):
-        # Only finalized segments enter here. Reset/pause never replays a segment.
-        text = json.loads(raw).get("text", "")
+    def _result(self, user_id: int, speaker: Speaker, raw: str, *, partial=False):
+        text = json.loads(raw).get("partial" if partial else "text", "")
+        matches = self.matcher.match_all(text, partial=partial) if text else ()
         with self.lock:
             if self.speakers.get(user_id) is not speaker:
                 return
-            generation = self.consents[user_id][1]
-            speaker.utterance += 1
-            self.fragments += 1
-            if text.strip():
-                speaker.nonempty += 1
-        for match in self.matcher.match_all(text):
+            expires, generation = self.consents[user_id]
+            if self.clock() >= expires:
+                return
+            utterance = speaker.utterance + 1
+            if not partial:
+                speaker.utterance = utterance
+                self.fragments += 1
+                if text.strip():
+                    speaker.nonempty += 1
+
+        # Vosk may revise earlier words, moving character offsets. Count each
+        # group independently so a repeated noun is a new mention, not a replay.
+        counts = {}
+        current = {}
+        for match in matches:
+            group = match.group_id
+            counts[group] = counts.get(group, 0) + 1
+            key = (group, counts[group])
+            if key in speaker.emitted:
+                continue
+            if partial:
+                if speaker.previous.get(key) != match:
+                    current[key] = match
+                    continue
+                speaker.emitted.add(key)
             self.matches += 1
             speaker.matches += 1
             event = CommandEvent(
-                f"{self.session_id}:{user_id}:{generation}:{speaker.utterance}:{match.start}:{match.group_id}",
-                user_id, generation, match.group_id, match.canonical,
-                match.match_type, self.clock())
-            # No transcript in the event. Event IDs are unique per real mention.
+                f"{self.session_id}:{user_id}:{generation}:{utterance}:{counts[group]}:{group}",
+                user_id, generation, group, match.canonical, match.match_type, self.clock())
             self.on_command(event)
+        speaker.previous = current
+        if not partial:
+            speaker.emitted.clear()
+            speaker.partial_samples = 0
 
     def _process(self, packet):
         user_id, generation, captured, pcm = packet
@@ -169,6 +194,13 @@ class RecognitionEngine:
             self._result(user_id, speaker, speaker.recognizer.FinalResult())
             speaker.recognizer.Reset()
             speaker.pending = False
+        elif self.realtime:
+            # Count decoded samples, not wall time: queued Discord packets
+            # can arrive in bursts. 1600 mono samples at 16 kHz = 100 ms.
+            speaker.partial_samples += len(audio) // 2
+            if speaker.partial_samples >= 1600:
+                speaker.partial_samples %= 1600
+                self._result(user_id, speaker, speaker.recognizer.PartialResult(), partial=True)
 
     def _flush_silence(self, captured=None):
         now = self.clock() if captured is None else captured

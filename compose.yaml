@@ -42,7 +42,8 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.bench1c
-    image: block-voice-bot:local
+    image: voiceblocks-bench1c:local
+    profiles: [benchmark]
     stdin_open: true
     user: "10001:10001"
     read_only: true

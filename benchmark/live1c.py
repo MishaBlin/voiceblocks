@@ -123,9 +123,15 @@ def main() -> int:
     except KeyboardInterrupt:
         pass
     elapsed = (time.monotonic() - start) if start else 0.0
-    if args.gate_cur: flush_pending(elapsed, force=True)
     for mode, rec in recs.items():
-        emit(mode, "final", json.loads(rec.FinalResult()).get("text", ""), elapsed)
+        text = json.loads(rec.FinalResult()).get("text", "")
+        if args.gate_cur and mode == "CUR":
+            cur_recent.extend((elapsed, w) for w in text.split())
+        if args.gate_cur and mode == "GRM":
+            pending.append((elapsed, text))
+        else:
+            emit(mode, "final", text, elapsed)
+    flush_pending(elapsed, force=True)
     return 0
 
 if __name__ == "__main__":

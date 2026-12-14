@@ -44,7 +44,9 @@ async def run(wav_path: Path) -> str:
     model = Model(str(model_path))
     commands_path = Path(os.environ.get("COMMANDS_FILE", ROOT / "config" / "commands.json"))
     commands = json.loads(commands_path.read_text(encoding="utf-8-sig"))
-    matcher = CommandMatcher(commands)
+    settings_path = commands_path.with_name("matching.json")
+    settings = json.loads(settings_path.read_text(encoding="utf-8")) if settings_path.exists() else {}
+    matcher = CommandMatcher(commands, settings)
 
     bridge = MinecraftBridge()
     server = TestServer(bridge.app)

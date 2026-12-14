@@ -111,7 +111,7 @@ class CommandMatcher:
             return None
         return group, canonical, score
 
-    def match_all(self, text: str) -> list[Match]:
+    def match_all(self, text: str, *, partial: bool = False) -> list[Match]:
         tokens = list(re.finditer(r"[\w]+", text.casefold().replace("ё", "е")))
         words = [t.group() for t in tokens]
         occupied = set()
@@ -120,6 +120,9 @@ class CommandMatcher:
         # equal spans literal names/aliases beat morphology. Resolve conflicting
         # morphological groups conservatively instead of relying on list order.
         candidates = []
+        # A trailing prefix may still become a longer command, even if it
+        # spans several words or starts before the current match.
+        unresolved = len(words)
         for start, word in enumerate(words):
             entries = set()
             for lemma in self.lemmas(word):
@@ -127,6 +130,10 @@ class CommandMatcher:
             for expected, group, canonical, kind, exact_only in entries:
                 end = start + len(expected)
                 if end > len(words):
+                    if partial and start < unresolved and all(
+                            a == b or (not exact_only and self.lemmas(a) & self.lemmas(b))
+                            for a, b in zip(words[start:], expected)):
+                        unresolved = start
                     continue
                 actual = tuple(words[start:end])
                 literal = actual == expected
@@ -141,8 +148,12 @@ class CommandMatcher:
             if len(owners) != 1:
                 continue
             occupied.update(range(start, end))
+            if partial and (end > unresolved or "minecraft:bedrock" in self.groups[group].get("blocks", ())):
+                continue
             a, b = tokens[start].start(), tokens[end-1].end()
             results.append(Match(group, canonical, text[a:b], a, b, kind))
+        if partial:
+            return sorted(results, key=lambda match: match.start)
         for i, word in enumerate(words):
             if i in occupied:
                 continue

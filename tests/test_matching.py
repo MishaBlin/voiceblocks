@@ -37,6 +37,28 @@ def test_compound_literal_precedence(matcher):
     assert [m.canonical for m in matcher.match_all("красный песок")] == ["красный песок"]
 
 
+def test_partial_defers_unfinished_compounds_and_bedrock():
+    matcher = CommandMatcher({"voiceCommands": [
+        *DEFS["voiceCommands"],
+        {"triggers": ["камень края"], "blocks": ["minecraft:end_stone"]},
+        {"triggers": ["руда красного камня"], "blocks": ["minecraft:redstone_ore"]},
+        {"triggers": ["руда"], "blocks": ["minecraft:iron_ore"]},
+        {"triggers": ["бедрок", "коренная порода"], "blocks": ["minecraft:bedrock"]},
+    ]})
+    def early(text):
+        return [m.canonical for m in matcher.match_all(text, partial=True)]
+
+    assert early("земля камень") == ["земля"]
+    assert early("камня") == []
+    assert early("камень края") == ["камень края"]
+    assert early("камень и земля") == ["камень", "земля"]
+    assert early("руда красного") == []
+    assert early("руда красного камня и") == ["руда красного камня"]
+    for text in ("бедрок", "коренная порода", "булыжнек", "камень"):
+        assert not early(text)
+        assert matcher.match(text)
+
+
 def test_fuzzy_and_short_words(matcher):
     assert matcher.match_all("булыжнек")[0].match_type == "fuzzy"
     assert matcher.match("мух") is None

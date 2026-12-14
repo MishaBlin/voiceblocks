@@ -322,7 +322,8 @@ async def main():
     settings_path = commands_path.parent / "matching.json"
     settings = json.loads(settings_path.read_text(encoding="utf-8")) if settings_path.exists() else {}
     matcher = CommandMatcher(json.loads(commands_path.read_text(encoding="utf-8-sig")), settings)
-    LOG.info("Vocabulary ready: %d groups. Morphology and fuzzy matching enabled.", len(matcher.groups))
+    LOG.info("Vocabulary ready: %d groups. Realtime: %s.", len(matcher.groups),
+             matcher.settings.get("realtime") is True)
     bot = VoiceBot(config, model, matcher)
     loop = asyncio.get_running_loop()
     if os.name != "nt":

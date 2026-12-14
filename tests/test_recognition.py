@@ -28,6 +28,9 @@ class FakeRecognizer:
         self.inputs.append(audio)
         return False
 
+    def PartialResult(self):
+        return json.dumps({"partial": self.text})
+
     def FinalResult(self):
         return json.dumps({"text": self.text})
 
@@ -35,10 +38,10 @@ class FakeRecognizer:
         pass
 
 
-def make_engine():
+def make_engine(realtime=False):
     now = [10.0]
     results = []
-    engine = RecognitionEngine(object(), CommandMatcher(DEFINITIONS),
+    engine = RecognitionEngine(object(), CommandMatcher(DEFINITIONS, {"realtime": realtime}),
                                results.append,
                                recognizer_factory=FakeRecognizer, clock=lambda: now[0])
     return engine, now, results
@@ -172,6 +175,61 @@ def test_all_mentions_in_one_segment_have_unique_events():
     engine._flush_silence()
     assert [r.canonical for r in results] == ["трава", "камень", "камень"]
     assert len({r.event_id for r in results}) == 3
+
+
+def send_packets(engine, count, uid=1):
+    for _ in range(count):
+        engine.feed(uid, pcm())
+        take(engine)
+
+
+def test_realtime_requires_two_consecutive_readings_per_speaker():
+    engine, now, results = make_engine(realtime=True)
+    for uid in (1, 2):
+        engine.opt_in(uid)
+        send_packets(engine, 5, uid)
+    speaker = engine.speakers[1]
+    speaker.recognizer.text = ""
+    send_packets(engine, 5)
+    speaker.recognizer.text = "камень"
+    send_packets(engine, 9)
+    assert not results
+    send_packets(engine, 1)
+    assert [(e.user_id, e.canonical) for e in results] == [(1, "камень")]
+    assert engine.speaker_status(1) == (20, 0, 0, 1)
+    send_packets(engine, 5, 2)
+    assert [e.user_id for e in results] == [1, 2]
+    now[0] += 0.5
+    engine._flush_silence()
+    assert len(results) == 2
+
+
+def test_realtime_counts_repeats_across_revisions_and_finals():
+    engine, now, results = make_engine(realtime=True)
+    engine.opt_in(1)
+    send_packets(engine, 10)
+    rec = engine.speakers[1].recognizer
+    rec.text = "вот камень камень"
+    send_packets(engine, 15)
+    assert [e.canonical for e in results] == ["камень", "камень"]
+    rec.text = "это камни камень трава"
+    now[0] += 0.5
+    engine._flush_silence()
+    assert [e.canonical for e in results] == ["камень", "камень", "трава"]
+    rec.text = "камень"
+    send_packets(engine, 10)
+    assert [e.canonical for e in results][-1] == "камень"
+    assert len({e.event_id for e in results}) == 4
+
+
+def test_realtime_disabled_waits_for_final():
+    engine, now, results = make_engine()
+    engine.opt_in(1)
+    send_packets(engine, 20)
+    assert not results
+    now[0] += 0.5
+    engine._flush_silence()
+    assert [e.canonical for e in results] == ["камень"]
 
 
 def test_queue_is_bounded_and_stop_discards_audio():
