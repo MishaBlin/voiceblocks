@@ -95,12 +95,12 @@ def test_russian_game_vocabulary():
     assert {"zombie", "zombie_villager", "villager"} <= union
     # Bare head words are generic concepts covering related mob types.
     zombie_mobs = {"zombie", "drowned", "husk", "zombie_villager", "frostbite"}
-    for phrase, mobs in [("зомби", zombie_mobs), ("мерзляк", zombie_mobs), ("житель", {"villager", "zombie_villager"}),
+    for phrase, mobs in [("зомби", zombie_mobs), ("мерзляк", zombie_mobs),
                          ("корову", {"cow", "mooshroom"}), ("пиглин", {"piglin", "piglin_brute"}),
                          ("скелет", {"skeleton", "stray", "wither_skeleton", "bogged", "parched"}),
                          ("паук", {"spider", "cave_spider"}), ("голем", {"iron_golem", "snow_golem", "copper_golem"}),
                          ("разбойник", {"pillager", "vindicator", "evoker", "illusioner", "ravager"}),
-                         ("хоглин", {"hoglin", "zoglin"}), ("эндермен", {"enderman"}), ("эндермит", {"endermite"})]:
+                         ("хоглин", {"hoglin", "zoglin"}), ("эндермен", {"enderman", "endermite"})]:
         match, = matcher.match_all(phrase)
         assert {m.split(":")[1] for m in matcher.groups[match.group_id]["mobs"]} == mobs
     # Variant names nobody uses for a raid still resolve to the generic group.

@@ -87,8 +87,8 @@
       "mobs": ["minecraft:creeper"]
     },
     {
-      "triggers": ["эндермен", "эндер мен", "странник края", "эндерман"],
-      "mobs": ["minecraft:enderman"]
+      "triggers": ["эндермен", "эндер мен", "странник края", "эндерман", "эндермит"],
+      "mobs": ["minecraft:enderman", "minecraft:endermite"]
     },
     {
       "triggers": ["гаст", "гастов"],
@@ -488,7 +488,7 @@
       ]
     },
     {
-      "triggers": ["стекло", "витраж", "цветная стеклянная панель"],
+      "triggers": ["стекло", "витраж"],
       "blocks": [
         "minecraft:glass",
         "minecraft:glass_pane",
@@ -829,8 +829,7 @@
     },
     {
       "triggers": [
-        "верстак",
-        "стол"
+        "верстак"
       ],
       "blocks": [
         "minecraft:crafting_table",
@@ -1000,7 +999,7 @@
       ]
     },
     {
-      "triggers": ["сено", "стог", "пшено", "пшеница"],
+      "triggers": ["сено", "стог", "пшеница"],
       "blocks": ["minecraft:hay_block"]
     },
     {
@@ -1018,7 +1017,7 @@
       "blocks": ["minecraft:sugar_cane"]
     },
     {
-      "triggers": ["кирпич", "глубинносланцевый плитняк"],
+      "triggers": ["кирпич"],
       "blocks": [
         "minecraft:bricks",
         "minecraft:chiseled_nether_bricks",
@@ -1053,8 +1052,7 @@
     },
     {
       "triggers": [
-        "терракота",
-        "керамика"
+        "терракота"
       ],
       "blocks": [
         "minecraft:black_glazed_terracotta",
@@ -1572,17 +1570,7 @@
       ]
     },
     {
-      "triggers": [
-        "цветок",
-        "одуванчик",
-        "мак",
-        "ромашка",
-        "ландыш",
-        "подсолнух",
-        "сирень",
-        "пион",
-        "василек"
-      ],
+      "triggers": ["цветок"],
       "blocks": [
         "minecraft:allium",
         "minecraft:azure_bluet",
@@ -2046,20 +2034,12 @@
     {
       "triggers": [
         "чародейский стол",
-        "стол зачарования",
+        "зачаровальный стол",
         "стол зачарований",
-        "зачаровалка"
+        "зачаровалка",
+        "зачаровальный"
       ],
       "blocks": ["minecraft:enchanting_table"]
-    },
-    { "triggers": ["врата энда"], "blocks": ["minecraft:end_gateway"] },
-    {
-      "triggers": ["портал энда", "портал в энд", "портал края"],
-      "blocks": ["minecraft:end_portal"]
-    },
-    {
-      "triggers": ["рамка портала энда"],
-      "blocks": ["minecraft:end_portal_frame"]
     },
     { "triggers": ["стержень энда"], "blocks": ["minecraft:end_rod"] },
     { "triggers": ["пашня", "грядка"], "blocks": ["minecraft:farmland"] },
@@ -2098,14 +2078,13 @@
     },
     { "triggers": ["цветочный горшок"], "blocks": ["minecraft:flower_pot"] },
     { "triggers": ["точило"], "blocks": ["minecraft:grindstone"] },
-    { "triggers": ["навершие булавы"], "blocks": ["minecraft:heavy_core"] },
     { "triggers": ["мед"], "blocks": ["minecraft:honey_block"] },
     {
       "triggers": ["соты"],
       "blocks": ["minecraft:honeycomb_block"]
     },
     {
-      "triggers": ["железные прутья", "решетка"],
+      "triggers": ["прутья", "решетка"],
       "blocks": ["minecraft:iron_bars"]
     },
     { "triggers": ["проигрыватель"], "blocks": ["minecraft:jukebox"] },
@@ -2146,11 +2125,7 @@
       "triggers": ["портал"],
       "blocks": ["minecraft:nether_portal"]
     },
-    {
-      "triggers": ["незерские ростки"],
-      "blocks": ["minecraft:nether_sprouts"]
-    },
-    { "triggers": ["незерский нарост", "бородавка"], "blocks": ["minecraft:nether_wart"] },
+    { "triggers": ["нарост", "бородавка"], "blocks": ["minecraft:nether_wart", "minecraft:nether_sprouts"] },
     { "triggers": ["нотный блок"], "blocks": ["minecraft:note_block"] },
     {
       "triggers": ["дуб"],
@@ -2160,19 +2135,6 @@
         "minecraft:oak_planks",
         "minecraft:oak_sapling",
         "minecraft:oak_wood"
-      ]
-    },
-    {
-      "triggers": ["тюльпан"],
-      "blocks": [
-        "minecraft:orange_tulip",
-        "minecraft:pink_tulip",
-        "minecraft:potted_orange_tulip",
-        "minecraft:potted_pink_tulip",
-        "minecraft:potted_red_tulip",
-        "minecraft:potted_white_tulip",
-        "minecraft:red_tulip",
-        "minecraft:white_tulip"
       ]
     },
     {
@@ -2197,7 +2159,6 @@
       ]
     },
     { "triggers": ["картофель"], "blocks": ["minecraft:potatoes"] },
-    { "triggers": ["активная сера"], "blocks": ["minecraft:potent_sulfur"] },
     {
       "triggers": ["цветок в горшке", "горшок"],
       "blocks": [
@@ -2246,28 +2207,34 @@
       "triggers": ["повторитель"],
       "blocks": ["minecraft:repeater"]
     },
-    { "triggers": ["смоляной блок"], "blocks": ["minecraft:resin_block"] },
-    { "triggers": ["сгусток смолы"], "blocks": ["minecraft:resin_clump"] },
+    {
+      "triggers": ["смола"],
+      "blocks": [
+        "minecraft:chiseled_resin_bricks",
+        "minecraft:resin_block",
+        "minecraft:resin_brick_slab",
+        "minecraft:resin_brick_stairs",
+        "minecraft:resin_brick_wall",
+        "minecraft:resin_bricks",
+        "minecraft:resin_clump"
+      ]
+    },
     {
       "triggers": ["якорь возрождения"],
       "blocks": ["minecraft:respawn_anchor"]
     },
     { "triggers": ["подмостки"], "blocks": ["minecraft:scaffolding"] },
-    { "triggers": ["скалк"], "blocks": ["minecraft:sculk"] },
     {
-      "triggers": ["скалковый катализатор"],
-      "blocks": ["minecraft:sculk_catalyst"]
+      "triggers": ["скалк"],
+      "blocks": [
+        "minecraft:calibrated_sculk_sensor",
+        "minecraft:sculk",
+        "minecraft:sculk_catalyst",
+        "minecraft:sculk_sensor",
+        "minecraft:sculk_shrieker",
+        "minecraft:sculk_vein"
+      ]
     },
-    {
-      "triggers": ["скалковый сенсор"],
-      "blocks": ["minecraft:calibrated_sculk_sensor", "minecraft:sculk_sensor"]
-    },
-    {
-      "triggers": ["скалковый крикун"],
-      "blocks": ["minecraft:sculk_shrieker"]
-    },
-    { "triggers": ["скалковая жила"], "blocks": ["minecraft:sculk_vein"] },
-    { "triggers": ["морской огурец"], "blocks": ["minecraft:sea_pickle"] },
     {
       "triggers": ["череп"],
       "blocks": [
@@ -2297,14 +2264,25 @@
     },
     { "triggers": ["камнерез"], "blocks": ["minecraft:stonecutter"] },
     {
-      "triggers": ["сера"],
+      "triggers": ["сера", "серный шип"],
       "blocks": [
         "minecraft:chiseled_sulfur",
         "minecraft:polished_sulfur",
-        "minecraft:sulfur"
+        "minecraft:polished_sulfur_slab",
+        "minecraft:polished_sulfur_stairs",
+        "minecraft:polished_sulfur_wall",
+        "minecraft:potent_sulfur",
+        "minecraft:sulfur",
+        "minecraft:sulfur_brick_slab",
+        "minecraft:sulfur_brick_stairs",
+        "minecraft:sulfur_brick_wall",
+        "minecraft:sulfur_bricks",
+        "minecraft:sulfur_slab",
+        "minecraft:sulfur_spike",
+        "minecraft:sulfur_stairs",
+        "minecraft:sulfur_wall"
       ]
     },
-    { "triggers": ["серный шип"], "blocks": ["minecraft:sulfur_spike"] },
     {
       "triggers": ["куст сладких ягод"],
       "blocks": ["minecraft:sweet_berry_bush"]
@@ -2330,7 +2308,6 @@
       "triggers": ["зловещий флаг", "зловещий баннер"],
       "blocks": ["minecraft:ominous_banner"]
     },
-    { "triggers": ["барьер"], "blocks": ["minecraft:barrier"] },
-    { "triggers": ["эндермит"], "mobs": ["minecraft:endermite"] }
+    { "triggers": ["барьер"], "blocks": ["minecraft:barrier"] }
   ]
 }
