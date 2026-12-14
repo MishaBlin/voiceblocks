@@ -40,9 +40,11 @@ no silent fallback to another model.
 
 `data/domain/aliases.json` maps split-word spellings to the canonical trigger
 (`"бед рок" → "бедрок"`). The matcher applies aliases **after** recognition, so
-the lexicon never contains the split form. Merge only the entries that are safe
-for the branch's vocabulary: drop an alias when it is already a trigger, or when
-its canonical form is not a trigger on that branch.
+the lexicon never contains the split form. It reads
+`settings["aliases"].get(group_or_canonical, [])`, so the settings need
+`{canonical: [split, ...]}`. Merge only the entries that are safe for the
+branch's vocabulary: drop an alias when it is already a trigger, or when its
+canonical form is not a trigger on that branch.
 
 ```python
 import json, subprocess
@@ -50,13 +52,19 @@ aliases = json.load(open("data/domain/aliases.json", encoding="utf-8"))
 commands = json.loads(subprocess.check_output(["git", "show", "v2:config/commands.json"]))
 triggers = {t for e in commands["voiceCommands"] for t in e["triggers"]}
 canonical = {e["triggers"][0] for e in commands["voiceCommands"]}
+merged = {}
+for alias, target in aliases.items():
+    if alias not in triggers and target in canonical:
+        merged.setdefault(target, []).append(alias)
 settings = json.load(open("config/matching.json", encoding="utf-8"))
-settings["aliases"] = {a: c for a, c in aliases.items() if a not in triggers and c in canonical}
+settings["aliases"] = merged
 json.dump(settings, open("config/matching.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 ```
 
-That keeps 31 aliases on `main` and 30 on `v2`; the rest are already covered by
-the branch's own triggers.
+That keeps 31 aliases under 24 canonical keys on `main` and 30 under 22 on `v2`.
+Verified with `CommandMatcher(commands, {"aliases": merged}).match("дио рит")`
+returning `диорит` (without aliases it returns `None`), and `камне рез`
+returning `камнерез` instead of `камень`.
 
 ### 4. Rebuild the mod only if `config/commands.json` changed
 

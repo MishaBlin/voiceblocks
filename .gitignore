@@ -42,5 +42,6 @@ data/domain/dict/
 
 # Experiments / notes, not part of the mod
 benchmark/run1.ps1
+benchmark/run1c.ps1
 edge_*.mp3
 config/ideas.md

@@ -41,6 +41,7 @@ def main() -> int:
     ap.add_argument("--model", default="/models/ru-large")
     ap.add_argument("--grammar", default="/app/benchmark/grammar.json")
     ap.add_argument("--chunk-ms", type=int, default=125)
+    ap.add_argument("--no-grm", action="store_true", help="plain decoder only: compiled-HCLG models reject runtime grammars")
     ap.add_argument("--gate-cur", action="store_true", help="keep a GRM final only if the plain decoder heard something similar")
     ap.add_argument("--gate-threshold", type=float, default=0.7)
     ap.add_argument("--gate-window", type=float, default=2.5, help="seconds of recent plain-decoder words a GRM word may match")
@@ -48,7 +49,7 @@ def main() -> int:
 
     if not Path(args.model).is_dir():
         print(f"error: model dir {args.model} missing - run Step 0 extraction", file=sys.stderr); return 2
-    if not Path(args.grammar).is_file():
+    if not args.no_grm and not Path(args.grammar).is_file():
         print(f"error: grammar file {args.grammar} missing - run Step 1: python benchmark/build_grammar.py", file=sys.stderr); return 2
 
     commands_file = os.environ.get("COMMANDS_FILE", "/config/commands.json")
@@ -58,7 +59,7 @@ def main() -> int:
     except ImportError as e:
         print(f"error: vosk unavailable: {e}", file=sys.stderr); return 2
     SetLogLevel(-1)
-    phrases = json.loads(Path(args.grammar).read_text(encoding="utf-8"))
+    phrases = [] if args.no_grm else json.loads(Path(args.grammar).read_text(encoding="utf-8"))
     aliases_path = Path(args.grammar).with_name("aliases.json")
     aliases = json.loads(aliases_path.read_text(encoding="utf-8")) if aliases_path.exists() else {}
     matcher = None
@@ -70,8 +71,9 @@ def main() -> int:
     print(f"bench1c model={args.model} note={note!r} grammar_phrases={len(phrases)} aliases={len(aliases)} matcher_groups={len(matcher.groups) if matcher else 0} commands={commands_file}", file=sys.stderr, flush=True)
 
     model = Model(args.model)
-    recs = {"CUR": KaldiRecognizer(model, 16000),
-            "GRM": KaldiRecognizer(model, 16000, json.dumps(phrases, ensure_ascii=False))}
+    recs = {"CUR": KaldiRecognizer(model, 16000)}
+    if not args.no_grm:
+        recs["GRM"] = KaldiRecognizer(model, 16000, json.dumps(phrases, ensure_ascii=False))
     chunk_bytes = int(16000 * 2 * args.chunk_ms / 1000)
     last_partial: dict[str, tuple] = {}
     cur_recent: list[tuple[float, str]] = []  # (time, word) from the plain decoder, for --gate-cur
