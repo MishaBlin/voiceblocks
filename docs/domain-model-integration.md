@@ -117,7 +117,7 @@ layer has to.
 Use `AcceptWaveform()` → `Result()` and `FinalResult()`; never `PartialResult()`.
 Partials are unstable, repeat, and would fire an event per revision.
 `voiceblocks/recognition.py:165` already does this, plus a 0.45 s silence flush
-(`:180`) and an 8 s utterance cap (`:169`) so a long pause still finalizes.
+(`:178`) and an 8 s utterance cap (`:169`) so a long pause still finalizes.
 Keep that property: one finalized segment → at most one matching pass.
 
 ### Never pass a runtime grammar
@@ -148,6 +148,13 @@ runner-up (`fuzzy_margin`, default 0.06, `:109`) plus `exclude_fuzzy`. Keep that
 shape: fuzzy must never decide a short noun, and never decide when two groups
 score within the margin.
 
+`match_all()` returns `Match` with `score` and `start`/`end`
+(`matching.py:18`), but `_result()` forwards only `CommandEvent`
+(`recognition.py:20-27`), which drops the score, the span and the segment text.
+So every gate above on confidence, contiguity or a carrier verb has to run inside
+`_result()`, where the words are still in hand; gating after the event needs a
+`score` field on `CommandEvent` first.
+
 ### Require a carrier verb or a short utterance
 
 A bare noun ("крипер") is a legitimate command but is also the most common
@@ -160,6 +167,23 @@ block/mob noun, require one of:
 
 Anything longer that merely contains the noun should be ignored or treated as
 low confidence, unless a carrier verb is present.
+
+Two corrections to that rule as first written:
+
+- The carrier branch cannot rely on the same segment. `_flush_silence()` calls
+  `FinalResult()` + `Reset()` once 0.45 s pass without audio
+  (`recognition.py:173-178`), so an ordinary pause between `убери` and `камень`
+  splits the utterance and the verb lands in the previous segment. Carry the
+  last carrier verb per speaker for ~2 s across `Reset()` instead: `Speaker`
+  outlives the recognizer, so it is one field set in `_result()` when the
+  finalized segment contains a word from `CARRIERS`
+  (`prepare_language_model.py:22`). Do not widen the idle window — that adds
+  latency to every command, the property being optimized.
+- The short-utterance branch also admits the one-word case, so with a pause the
+  gate collapses to "short utterance" — the exact false positive it exists to
+  stop. `убери` … (пауза) … `камень` passes; `убери` … `камень у меня в
+  сундуке` does not, because the second segment is five words and carries no
+  verb. That asymmetry is a false negative, not a safety property.
 
 ### Use word confidences and span contiguity
 
