@@ -66,7 +66,7 @@
       "triggers": ["спрут", "кальмар"],
       "mobs": ["minecraft:glow_squid", "minecraft:squid"]
     },
-    { "triggers": ["лавомерка", "страйдер"], "mobs": ["minecraft:strider"] },
+    { "triggers": ["страйдер"], "mobs": ["minecraft:strider"] },
     { "triggers": ["серный куб"], "mobs": ["minecraft:sulfur_cube"] },
     { "triggers": ["головастик"], "mobs": ["minecraft:tadpole"] },
     { "triggers": ["черепаха"], "mobs": ["minecraft:turtle"] },
@@ -1642,7 +1642,7 @@
       "triggers": ["азалия"],
       "blocks": ["minecraft:azalea", "minecraft:flowering_azalea"]
     },
-    { "triggers": ["маяк", "бикон"], "blocks": ["minecraft:beacon"] },
+    { "triggers": ["маяк"], "blocks": ["minecraft:beacon"] },
     {
       "triggers": ["пчелиное гнездо", "улей", "дом пчелы", "гнездо пчел"],
       "blocks": ["minecraft:bee_nest", "minecraft:beehive"]
