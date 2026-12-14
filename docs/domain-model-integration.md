@@ -129,6 +129,12 @@ its lexicon and LM, so the grammar is redundant. Leave the bot's recognizer
 construction without a grammar argument; a "fix" that adds one only produces a
 warning and silently ignores it.
 
+Scope: this applies to the compiled models (`ru-large`, `ru-large-domain`). A
+dynamic-graph model (`ru-small`) does accept the grammar string — that is
+stage-1 variant 1D in `benchmark/spec.md` and what `benchmark/live1c.py`
+already does. The two must not be mixed: a keyword-filler graph is an offline
+build for the compiled path, a grammar argument only for the dynamic one.
+
 ### Gate on match type and score, not raw text
 
 `CommandMatcher.match()` returns only a canonical string; `match_all()` returns

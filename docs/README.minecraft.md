@@ -77,11 +77,11 @@ voice, and bridge state. Matches remove the corresponding blocks around all
 players. Explicit «бедрок» or «коренная порода» commands also remove bedrock,
 opening holes into the void. Use a backed-up world. Unloaded chunks are not loaded.
 
-Say a mob name such as «зомби», «корова» or «пещерный паук». Each matching
-mob in the same area gets one independent 50% removal chance per mention,
-even if players overlap. Removal drops no loot. Pets, named mobs and villagers
-count; players and the Ender Dragon never do. «Шалкер» means the mob;
-«шалкеровый ящик» means the block.
+Say a mob name such as «зомби», «корова» or «пещерный паук». Friendly mobs
+die: the mention kills every matching mob in the area, all at once, even where
+player areas overlap. Hostile mobs never die; each mention spawns a random
+variant within 10 blocks of every player. Pets, named mobs and villagers count;
+players and the Ender Dragon never do.
 
 ## Realtime voice commands
 

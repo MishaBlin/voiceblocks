@@ -1,18 +1,10 @@
 package local.voiceblocks;
 
-import java.util.Set;
-import java.util.UUID;
-import java.util.function.BooleanSupplier;
-
 /** Pure validation shared by file exchange and unit tests. */
 final class EventRules {
     private EventRules() { }
     static boolean allowedMob(String id) {
         return !id.equals("minecraft:ender_dragon") && !id.equals("minecraft:player");
-    }
-
-    static boolean rollOnce(Set<UUID> visited, UUID mob, BooleanSupplier coin) {
-        return visited.add(mob) && coin.getAsBoolean();
     }
 
     static boolean valid(String expectedSession, String actualSession, String expectedRun,

@@ -77,6 +77,9 @@ _BANNER_COLORS = ["black", "blue", "brown", "cyan", "gray", "green", "light_blue
                   "red", "white", "yellow"]
 NO_LANG_KEY_BLOCKS = {f"{c}_wall_banner" for c in _BANNER_COLORS}
 
+# The owner keeps shulker boxes: «шалкер» means the mob, the block stays.
+IGNORE_BLOCKS |= {"shulker_box"} | {f"{c}_shulker_box" for c in _BANNER_COLORS}
+
 
 def fetch_json(url: str):
     with urllib.request.urlopen(url, timeout=30) as r:

@@ -132,8 +132,6 @@ def test_russian_game_vocabulary():
     trader, = matcher.match_all("торговец")
     assert matcher.groups[trader.group_id]["mobs"] == ["minecraft:wandering_trader"]
     assert not matcher.match_all("эндер дракон дракон края")
-    box, = matcher.match_all("шалкеровый ящик")
-    assert "minecraft:shulker_box" in matcher.groups[box.group_id]["blocks"]
 
 def test_generic_and_specific_concepts():
     import json

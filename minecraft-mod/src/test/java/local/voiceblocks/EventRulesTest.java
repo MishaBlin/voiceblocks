@@ -5,17 +5,6 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class EventRulesTest {
-    @Test void overlappingPlayersCannotRerollAMiss() {
-        var seen = new java.util.HashSet<java.util.UUID>();
-        var first = new java.util.UUID(0, 1);
-        var second = new java.util.UUID(0, 2);
-        assertFalse(EventRules.rollOnce(seen, first, () -> false));
-        assertFalse(EventRules.rollOnce(seen, first, () -> fail("duplicate roll")));
-        assertTrue(EventRules.rollOnce(seen, second, () -> true));
-        assertFalse(EventRules.rollOnce(seen, second, () -> fail("duplicate removal")));
-        assertTrue(EventRules.rollOnce(new java.util.HashSet<>(), first, () -> true));
-    }
-
     @Test void neverTargetPlayersOrEnderDragon() {
         assertFalse(EventRules.allowedMob("minecraft:ender_dragon"));
         assertFalse(EventRules.allowedMob("minecraft:player"));

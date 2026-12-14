@@ -9,9 +9,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -36,7 +39,7 @@ public final class VoiceBlocksMod implements ModInitializer {
     private volatile Session current;
     private Config config;
     private Map<String, Set<Block>> groups;
-    private final Map<String, Set<EntityType<?>>> mobGroups = new HashMap<>();
+    private final Map<String, MobKinds> mobGroups = new HashMap<>();
 
     static final class Config {
         String websocketUrl = "ws://127.0.0.1:8765/ws";
@@ -92,14 +95,19 @@ public final class VoiceBlocksMod implements ModInitializer {
                 for (JsonElement id : entry.getAsJsonArray("mobs")) ids.add(id.getAsString());
                 String group = entry.has("id") ? entry.get("id").getAsString()
                     : ids.size() == 1 ? "mob_" + ids.get(0) : "mobs_" + groupId(ids).substring("blocks_".length());
-                Set<EntityType<?>> types = new HashSet<>();
+                Set<EntityType<?>> friendly = new HashSet<>(), hostile = new HashSet<>();
                 for (String id : ids) {
                     Identifier key = Identifier.parse(id);
-                    if (BuiltInRegistries.ENTITY_TYPE.containsKey(key) && EventRules.allowedMob(key.toString()))
-                        types.add(BuiltInRegistries.ENTITY_TYPE.getValue(key));
-                    else LOG.warn("Unknown or protected mob skipped: {}", key);
+                    if (!BuiltInRegistries.ENTITY_TYPE.containsKey(key) || !EventRules.allowedMob(key.toString())) {
+                        LOG.warn("Unknown or protected mob skipped: {}", key);
+                        continue;
+                    }
+                    EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(key);
+                    (type.getCategory() == MobCategory.MONSTER ? hostile : friendly).add(type);
                 }
-                if (!types.isEmpty() && mobGroups.put(group, Set.copyOf(types)) != null) throw new IOException("Duplicate group");
+                if ((!friendly.isEmpty() || !hostile.isEmpty())
+                        && mobGroups.put(group, new MobKinds(Set.copyOf(friendly), Set.copyOf(hostile))) != null)
+                    throw new IOException("Duplicate group");
                 continue;
             }
             SortedSet<String> ids = new TreeSet<>();
@@ -208,21 +216,35 @@ public final class VoiceBlocksMod implements ModInitializer {
             send(r);
             LOG.info("VoiceBlocks event completed: {} removed", batch.removed);
         }
-        void removeMobs(Set<EntityType<?>> types, Batch batch) {
-            Set<UUID> seenMobs = new HashSet<>();
-            int r = config.radius;
+        // Friendly mobs die on each mention; hostile mobs never die, they spawn near players.
+        void mobEvent(MobKinds mobs, Batch batch) {
+            Set<UUID> seen = new HashSet<>();
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-                Level level = player.level();
+                ServerLevel level = player.level();
                 BlockPos p = player.blockPosition();
+                int r = config.radius;
                 AABB area = new AABB(p.getX() - r, level.getMinY(), p.getZ() - r,
                         p.getX() + r + 1, level.getMaxY() + 1, p.getZ() + r + 1);
                 for (Mob mob : level.getEntitiesOfClass(Mob.class, area,
-                        m -> types.contains(m.getType()) && m.isAlive() && area.contains(m.position()))) {
-                    if (EventRules.rollOnce(seenMobs, mob.getUUID(), level.getRandom()::nextBoolean)) {
-                        mob.discard();
+                        m -> mobs.friendly().contains(m.getType()) && m.isAlive() && area.contains(m.position()))) {
+                    if (seen.add(mob.getUUID())) {
+                        mob.kill(level);
                         batch.removed++;
                     }
                 }
+                spawnNear(player, mobs.hostile());
+            }
+        }
+        void spawnNear(ServerPlayer player, Set<EntityType<?>> types) {
+            if (types.isEmpty()) return;
+            ServerLevel level = player.level();
+            EntityType<?>[] options = types.toArray(new EntityType<?>[0]);
+            EntityType<?> type = options[level.getRandom().nextInt(options.length)];
+            BlockPos center = player.blockPosition();
+            for (int attempt = 0; attempt < 8; attempt++) {
+                BlockPos pos = center.offset(level.getRandom().nextInt(21) - 10, 0, level.getRandom().nextInt(21) - 10);
+                if (!level.getBlockState(pos).isSolidRender()
+                        && type.spawn(level, pos, EntitySpawnReason.EVENT) != null) return;
             }
         }
         void tick() {
@@ -235,9 +257,9 @@ public final class VoiceBlocksMod implements ModInitializer {
                 Event event = incoming.poll(); if (event == null) break;
                 if (!runId.equals(event.run)) continue;
                 Batch batch = new Batch(event.id);
-                Set<EntityType<?>> mobs = mobGroups.get(event.group);
+                MobKinds mobs = mobGroups.get(event.group);
                 if (mobs != null) {
-                    removeMobs(mobs, batch);
+                    mobEvent(mobs, batch);
                     result(batch);
                     continue;
                 }
@@ -277,6 +299,7 @@ public final class VoiceBlocksMod implements ModInitializer {
             io.shutdownNow(); client.shutdownNow(); incoming.clear(); jobs.clear();
         }
     }
+    record MobKinds(Set<EntityType<?>> friendly, Set<EntityType<?>> hostile) { }
     record Event(String id, String group, String run) { }
     static final class Batch { final String id; int remaining; long removed; Batch(String id) { this.id = id; } }
     // Alternate above and below the player's footing until one side runs out.
