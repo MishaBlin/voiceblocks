@@ -37,12 +37,13 @@ class CommandMatcher:
             triggers = [normalize(t) for t in entry["triggers"] if normalize(t)]
             if not triggers:
                 continue
-            mob = entry.get("mob")
-            if mob:
-                if mob in {"minecraft:ender_dragon", "minecraft:player"}:
+            mobs = entry.get("mobs")
+            if mobs:
+                mobs = sorted(set(mobs))
+                if any(m in {"minecraft:ender_dragon", "minecraft:player"} for m in mobs):
                     raise ValueError("Protected entity")
-                group = "mob_" + mob
-                targets = {"mob": mob}
+                group = entry.get("id") or ("mob_" + mobs[0] if len(mobs) == 1 else "mobs_" + hashlib.sha256("\n".join(mobs).encode()).hexdigest()[:16])
+                targets = {"mobs": mobs}
             else:
                 blocks = sorted(set(entry["blocks"]))
                 group = entry.get("id") or "blocks_" + hashlib.sha256("\n".join(blocks).encode()).hexdigest()[:16]
@@ -51,7 +52,7 @@ class CommandMatcher:
             if group in self.groups:
                 raise ValueError("Duplicate command group ID")
             self.groups[group] = {"canonical": canonical, **targets}
-            exact_only = not mob and "minecraft:bedrock" in blocks
+            exact_only = not mobs and "minecraft:bedrock" in blocks
             aliases = []
             if "булыжник" in triggers:
                 aliases += ["булыга", "булыжка"]
@@ -68,7 +69,7 @@ class CommandMatcher:
                 item = (words, group, canonical, kind, exact_only)
                 for lemma in self.lemmas(words[0]):
                     self.by_first_lemma.setdefault(lemma, set()).add(item)
-                if not mob and not exact_only and len(words) == 1 and len(words[0]) >= 5:
+                if not mobs and not exact_only and len(words) == 1 and len(words[0]) >= 5:
                     self.fuzzy_entries.append((words[0], group, canonical))
         self.fuzzy_enabled = self.settings.get("fuzzy_enabled", True)
 
