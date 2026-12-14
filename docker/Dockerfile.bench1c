@@ -1,0 +1,15 @@
+# Minimal bench image: production Dockerfile needs vendor/py_cord wheel (absent on this machine); bench needs only vosk + matcher deps.
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUTF8=1
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 voicebot && useradd --uid 10001 --gid 10001 --no-create-home voicebot
+WORKDIR /app
+RUN pip install --no-cache-dir --no-deps vosk==0.3.45 srt==3.5.3 \
+    && pip install --no-cache-dir cffi requests==2.32.5 tqdm==4.67.1 \
+    && pip install --no-cache-dir pymorphy3==2.0.6 pymorphy3-dicts-ru==2.4.417150.4580142 RapidFuzz==3.14.3 pytest==8.4.2
+COPY voiceblocks/ /app/voiceblocks/
+COPY tests/ /app/tests/
+COPY config/commands.json config/matching.json /app/config/
+USER voicebot
+ENTRYPOINT ["python", "-u", "/app/benchmark/live1c.py"]

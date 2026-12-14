@@ -38,6 +38,28 @@ services:
         max-size: 5m
         max-file: "2"
     # Discord uses outbound UDP; the Minecraft WebSocket is Windows-loopback only.
+  bench1c:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.bench1c
+    image: block-voice-bot:local
+    stdin_open: true
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 4
+    environment:
+      COMMANDS_FILE: /config/commands.json
+      MATCHING_FILE: /config/matching.json
+    volumes:
+      - ./benchmark:/app/benchmark:ro
+      - ./config/commands.json:/config/commands.json:ro
+      - ./config/matching.json:/config/matching.json:ro
+      - ./models:/models:ro
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,mode=1777
+    entrypoint: ["python", "-u", "/app/benchmark/live1c.py"]
 secrets:
   discord_token:
     file: ./token

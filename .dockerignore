@@ -2,6 +2,7 @@
 **
 !docker/
 !docker/requirements.docker.txt
+!docker/Dockerfile.bench1c
 !voiceblocks/
 !voiceblocks/**
 !tests/
