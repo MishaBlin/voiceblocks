@@ -105,6 +105,122 @@ size. Then say a few commands in Discord: a domain word that the original model
 missed (`незерит`, `скалк`, `глоустоун`) should now be recognized, and ordinary
 Russian should still work, with the caveat below.
 
+## Realtime integration and false-positive control
+
+The rebuilt graph is more eager than the original: every domain word now has a
+pronunciation and a boosted LM weight, so a misheard ordinary word can land on
+a command. Recognition quality alone will not keep that in check — the action
+layer has to.
+
+### Decide only on finalized segments
+
+Use `AcceptWaveform()` → `Result()` and `FinalResult()`; never `PartialResult()`.
+Partials are unstable, repeat, and would fire an event per revision.
+`voiceblocks/recognition.py:165` already does this, plus a 0.45 s silence flush
+(`:180`) and an 8 s utterance cap (`:169`) so a long pause still finalizes.
+Keep that property: one finalized segment → at most one matching pass.
+
+### Never pass a runtime grammar
+
+`KaldiRecognizer(model, rate, grammar)` cannot work with a compiled HCLG: the
+runtime rejects it (`Runtime graphs are not supported by this model`) because
+the graph is static. The rebuilt model already contains every command trigger in
+its lexicon and LM, so the grammar is redundant. Leave the bot's recognizer
+construction without a grammar argument; a "fix" that adds one only produces a
+warning and silently ignores it.
+
+### Gate on match type and score, not raw text
+
+`CommandMatcher.match()` returns only a canonical string; `match_all()` returns
+`Match(group_id, canonical, matched_text, start, end, match_type, score)`
+(`voiceblocks/matching.py:114`). Gate on the latter:
+
+| `match_type` | Source | Allow |
+|---|---|---|
+| `exact` | literal trigger | yes |
+| `alias` | `matching.json` aliases | yes |
+| `morphology` | lemma overlap, same word count | yes for single-word triggers |
+| `fuzzy` | Damerau-Levenshtein / phonetic | only long words, see below |
+
+`matching.py` builds fuzzy candidates only for one-word, non-mob,
+non-bedrock triggers of length ≥ 5 (`matching.py:73`) and requires a score margin over the
+runner-up (`fuzzy_margin`, default 0.06, `:109`) plus `exclude_fuzzy`. Keep that
+shape: fuzzy must never decide a short noun, and never decide when two groups
+score within the margin.
+
+### Require a carrier verb or a short utterance
+
+A bare noun ("крипер") is a legitimate command but is also the most common
+false positive, because it is a single short word. Before acting on a bare
+block/mob noun, require one of:
+
+- a carrier verb in the same finalized segment (`убери`, `удали`, `поставь`,
+  their variants), or
+- a short utterance: 1–2 words, no other content words.
+
+Anything longer that merely contains the noun should be ignored or treated as
+low confidence, unless a carrier verb is present.
+
+### Use word confidences and span contiguity
+
+Call `recognizer.SetWords(True)` so `FinalResult()` returns per-word
+`conf`/`start`/`end`. Then:
+
+- require the matched span to be contiguous in the word list (no gap between
+  matched words);
+- drop a match whose minimum word confidence is below a configured floor
+  (start around 0.6 and tune with the benchmark);
+- keep the canonical/matched text as decoded — canonicalization stays in
+  post-processing, never in the lexicon.
+
+`SetWords(True)` is not currently enabled in `RecognitionEngine`; enabling it
+changes only the JSON payload, not the decode. Do it in the recognizer factory
+so every speaker's recognizer has it.
+
+### Debounce and cap
+
+- Debounce repeated identical canonical commands per user within a short window
+  (start at 1.5–2 s). Remember `(user_id, group_id, canonical)` → last fire.
+- Cap emitted events per finalized utterance (e.g. 3) so a long rambling
+  sentence cannot remove the world one noun at a time.
+- Keep the existing dedupe key: event IDs embed `utterance` and `start`
+  (`recognition.py:131`), which already prevents replaying a segment.
+
+### Measuring false positives
+
+Do not tune this by ear on live voice. Record an evaluation set once, then run
+both models over the identical WAVs and a fixed reference list:
+
+- For every finalized segment log: decoded text, `match_type`, `score`,
+  `group_id`, and whether the command fired (yes/no). Never log or store audio
+  from live sessions, and never log transcripts from Discord in production —
+  this is an offline benchmark mode over the recorded set.
+- Run the same files through the original `ru-large` and the rebuilt
+  `ru-large-domain`; the difference in fired-but-not-reference events is the
+  false-positive delta, and the difference in reference-but-not-fired is the
+  recall gain.
+- Report false positives per minute of speech, not per utterance, so a chatty
+  test does not look worse than a quiet one.
+
+`scripts/domain_model/validate_model.py` already decodes a manifest of
+`{file, text, expect}` entries through both models and writes
+`validation.json`; extend that report with the fired flag and match metadata
+rather than writing a second harness.
+
+### Latency points
+
+- One `Model` is loaded once and shared (`recognition.py:54`); do not construct
+  a model per speaker or per command.
+- One `KaldiRecognizer` per opt-in speaker, created lazily and reused across
+  utterances (`:153`).
+- Decoding happens on the worker thread, never in Discord's audio callback; PCM
+  crosses a bounded queue of 500 packets (`:70`), which drops rather than
+  growing without limit.
+- Measured RTF with the rebuilt model on this host: 0.067–0.069 on short domain
+  clips and 0.098 on the 15 s Russian test WAV — about 0.07–0.10, i.e. well
+  under real time. Budget the same order for the gating work: it is string and
+  Levenshtein work on a handful of words, not audio processing.
+
 ## Known limitations
 
 - Ordinary-Russian accuracy is slightly lower than the original 0.42 model on
