@@ -22,15 +22,15 @@ Copy the folder (584 MB, `am/` + `graph/HCLG.fst` + `conf/` + `ivector/`) into
 `models/` on the bot host:
 
 ```sh
-cp -r output/vosk-model-ru-0.42-domain models/ru-0.42-domain
+cp -r output/vosk-model-ru-0.42-domain models/ru-large-domain
 ```
 
-The folder name is the model name; it is mounted at `/models/ru-0.42-domain`.
+The folder name is the model name; it is mounted at `/models/ru-large-domain`. It must match `[A-Za-z0-9][A-Za-z0-9_-]*` (no dots), so `ru-0.42-domain` would be rejected by `resolve_model()` with a ValueError.
 
 ### 2. Select it in `config/config.json`
 
 ```json
-{"guild_id": 123, "model": "ru-0.42-domain"}
+{"guild_id": 123, "model": "ru-large-domain"}
 ```
 
 `resolve_model()` fails loudly if the folder is missing or incomplete; there is
@@ -78,7 +78,7 @@ docker build -f minecraft-mod/Dockerfile --output type=local,dest=dist .
 
 ## Fastest path
 
-1. Copy the model, set `"model": "ru-0.42-domain"`, restart the bot
+1. Copy the model, set `"model": "ru-large-domain"`, restart the bot
    (`./scripts/voiceblocks.sh stop && ./scripts/voiceblocks.sh start`).
 2. Optionally merge aliases and restart.
 3. Nothing else: the mod JAR, the WebSocket bridge and the Discord commands are
