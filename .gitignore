@@ -5,7 +5,6 @@ __pycache__/
 .pytest_cache/
 *.log
 *.pid
-models/
 vendor/
 zapret/
 WATCHDOG.yml
@@ -26,3 +25,22 @@ build/
 dist/
 .DS_Store
 config.json
+
+# Local only: Vosk models (downloaded/mounted), experiment scratch, rebuild artifacts
+models/
+output/
+.scratch/
+
+# Audio test clips dropped in the repo root
+*.mp3
+
+# Generated domain-model intermediates (rebuilt by scripts/domain_model/run.sh)
+data/domain/vocab.txt
+data/domain/lm_corpus.txt
+data/domain/pronunciations.txt
+data/domain/dict/
+
+# Experiments / notes, not part of the mod
+benchmark/run1.ps1
+edge_*.mp3
+config/ideas.md

@@ -1,0 +1,44 @@
+# Manual pronunciation corrections for domain words that are absent from the
+# vosk-model-ru-0.42 lexicon. Base phones only (no _B/_I/_E/_S); prepare_lang.sh
+# adds word-position variants. Stress digit 1 marks the stressed vowel.
+автокрафтер	a0 f t o0 k r a1 f t e0 r
+аллэй	a0 l e1 j
+бедроки	bj e0 d r o0 k j i0
+бедроком	bj e0 d r o0 k o0 m
+бедроку	bj e0 d r o0 k u0
+бросянка	b r o0 sj a1 n k a0
+бэдрок	b e0 d r o0 k
+вардэн	v a0 r d e1 n
+глоустоун	g l o1 u0 s t o0 u0 n
+зачаровалка	z a0 ch a0 r o1 v a0 l k a0
+зачаровальный	z a0 ch a0 r o1 v a0 lj n y0 j
+зельеварка	zj e0 lj j e0 v a1 r k a0
+зоглин	z o0 g l i1 n
+капельниковый	k a1 pj e0 lj nj i0 k o0 v y0 j
+коблстоун	k o0 b l s t o1 u0 n
+компостница	k a0 m p o1 s t nj i0 c a0
+криппер	k rj i1 pj e0 r
+кувшинницы	k u0 v sh y1 n nj i0 c y0
+магмовый	m a1 g m o0 v y0 j
+незерит	nj e0 zj e0 rj i1 t
+незеритовый	nj e0 zj e0 rj i1 t o0 v y0 j
+пиглин	pj i1 g l i0 n
+пиллагер	pj i0 l a1 g e0 r
+пилладжер	pj i0 l a1 d zh e0 r
+призмарин	p rj i1 z m a0 rj i0 n
+призмарина	p rj i1 z m a0 rj i0 n a0
+редстон	rj e1 d s t o0 n
+редстоуновая	rj e1 d s t o0 u0 n o0 v a0 j a0
+редстоуновый	rj e1 d s t o0 u0 n o0 v y0 j
+скалк	s k a1 l k
+скрипцевина	s k rj i0 p c e0 vj i1 n a0
+слизневый	s lj i1 z nj e0 v y0 j
+факельника	f a0 k j e1 lj nj i0 k a0
+фроглайт	f r o0 g l a1 j t
+хоглин	h o0 g l i1 n
+чернокамень	ch e0 r n o1 k a0 mj e0 nj
+чернокамня	ch e0 r n o1 k a0 m nj a0
+электрорельсы	e0 lj e0 k t r o0 rj e1 lj s y0
+эндерман	e0 n d e0 r m a1 n
+эндермит	e0 n d e0 r mj i1 t
+эндстоун	e0 n d s t o1 u0 n
