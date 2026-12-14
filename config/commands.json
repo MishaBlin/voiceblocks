@@ -9,9 +9,9 @@
       "triggers": ["верблюд"],
       "mobs": ["minecraft:camel", "minecraft:camel_husk"]
     },
-    { "triggers": ["кошка", "кот", "котик", "кошки"], "mobs": ["minecraft:cat"] },
+    { "triggers": ["кошка", "кот", "котик"], "mobs": ["minecraft:cat"] },
     {
-      "triggers": ["курица", "курицы", "курочка", "куриц", "кура"],
+      "triggers": ["курица", "курочка", "кура"],
       "mobs": ["minecraft:chicken"]
     },
     {
@@ -24,7 +24,7 @@
       ]
     },
     {
-      "triggers": ["корова", "коровы"],
+      "triggers": ["корова", "теленок"],
       "mobs": ["minecraft:cow", "minecraft:mooshroom"]
     },
     { "triggers": ["дельфин"], "mobs": ["minecraft:dolphin"] },
@@ -45,10 +45,10 @@
       "mobs": ["minecraft:nautilus", "minecraft:zombie_nautilus"]
     },
     { "triggers": ["оцелот"], "mobs": ["minecraft:ocelot"] },
-    { "triggers": ["попугай", "попугаи"], "mobs": ["minecraft:parrot"] },
+    { "triggers": ["попугай"], "mobs": ["minecraft:parrot"] },
     {
-      "triggers": ["свинья", "свиньи"],
-      "mobs": ["minecraft:pig", "minecraft:zombified_piglin"]
+      "triggers": ["свинья", "свинка", "поросенок"],
+      "mobs": ["minecraft:pig"]
     },
     {
       "triggers": [
@@ -58,7 +58,7 @@
       "mobs": ["minecraft:rabbit"]
     },
     {
-      "triggers": ["овца", "овцы", "овечка", "овец"],
+      "triggers": ["овца", "овечка"],
       "mobs": ["minecraft:sheep"]
     },
     { "triggers": ["нюхач"], "mobs": ["minecraft:sniffer"] },
@@ -71,11 +71,11 @@
     { "triggers": ["головастик"], "mobs": ["minecraft:tadpole"] },
     { "triggers": ["черепаха"], "mobs": ["minecraft:turtle"] },
     {
-      "triggers": ["житель", "жители"],
+      "triggers": ["житель"],
       "mobs": ["minecraft:villager", "minecraft:zombie_villager"]
     },
     {
-      "triggers": ["торговец", "бродячий торговец"],
+      "triggers": ["торговец"],
       "mobs": ["minecraft:wandering_trader"]
     },
     { "triggers": ["пчела"], "mobs": ["minecraft:bee"] },
@@ -144,7 +144,7 @@
     { "triggers": ["шалкер"], "mobs": ["minecraft:shulker"] },
     { "triggers": ["чешуйница"], "mobs": ["minecraft:silverfish"] },
     {
-      "triggers": ["скелет", "скелеты", "скелетов"],
+      "triggers": ["скелет"],
       "mobs": [
         "minecraft:bogged",
         "minecraft:parched",
@@ -154,11 +154,11 @@
       ]
     },
     {
-      "triggers": ["слизень", "слизни"],
+      "triggers": ["слизень"],
       "mobs": ["minecraft:magma_cube", "minecraft:slime"]
     },
     {
-      "triggers": ["паук", "пауки"],
+      "triggers": ["паук"],
       "mobs": ["minecraft:cave_spider", "minecraft:spider"]
     },
     { "triggers": ["векс"], "mobs": ["minecraft:vex"] },
@@ -168,9 +168,9 @@
     },
     { "triggers": ["ведьма"], "mobs": ["minecraft:witch"] },
     { "triggers": ["визер", "иссушитель"], "mobs": ["minecraft:wither"] },
-    { "triggers": ["волк", "волки", "собака", "пес"], "mobs": ["minecraft:wolf"] },
+    { "triggers": ["волк", "собака", "пес"], "mobs": ["minecraft:wolf"] },
     {
-      "triggers": ["зомби", "зомбак", "зомбаки", "зомбики"],
+      "triggers": ["зомби", "зомбак", "зомбаки", "зомбики", "мерзляк"],
       "mobs": [
         "minecraft:drowned",
         "minecraft:frostbite",
@@ -180,7 +180,7 @@
       ]
     },
     {
-      "triggers": ["трава", "травы", "земля", "земли", "грунт", "мицелий", "подзол"],
+      "triggers": ["трава", "земля", "грунт", "мицелий", "подзол"],
       "blocks": [
         "minecraft:coarse_dirt",
         "minecraft:dirt",
@@ -200,7 +200,7 @@
     },
 
     {
-      "triggers": ["грязь", "грязи"],
+      "triggers": ["грязь"],
       "blocks": [
         "minecraft:mud",
         "minecraft:packed_mud",
@@ -208,11 +208,11 @@
       ]
     },
     {
-      "triggers": ["глина", "глины"],
+      "triggers": ["глина"],
       "blocks": ["minecraft:clay"]
     },
     {
-      "triggers": ["песок", "песка", "песчаник", "песчаника"],
+      "triggers": ["песок", "песчаник"],
       "blocks": [
         "minecraft:chiseled_red_sandstone",
         "minecraft:chiseled_sandstone",
@@ -228,17 +228,15 @@
       ]
     },
     {
-      "triggers": ["гравий", "гравия", "щебень"],
+      "triggers": ["гравий", "щебень"],
       "blocks": ["minecraft:gravel", "minecraft:suspicious_gravel"]
     },
     {
       "triggers": [
         "камень",
-        "камня",
         "булыжник",
         "кобла",
-        "коблстоун",
-        "булыжника"
+        "коблстоун"
       ],
       "blocks": [
         "minecraft:blackstone",
@@ -255,19 +253,19 @@
       ]
     },
     {
-      "triggers": ["гранит", "гранита"],
+      "triggers": ["гранит"],
       "blocks": ["minecraft:granite", "minecraft:polished_granite"]
     },
     {
-      "triggers": ["диорит", "диорита"],
+      "triggers": ["диорит"],
       "blocks": ["minecraft:diorite", "minecraft:polished_diorite"]
     },
     {
-      "triggers": ["андезит", "андезита"],
+      "triggers": ["андезит"],
       "blocks": ["minecraft:andesite", "minecraft:polished_andesite"]
     },
     {
-      "triggers": ["сланец", "сланца"],
+      "triggers": ["сланец"],
       "blocks": [
         "minecraft:chiseled_deepslate",
         "minecraft:cobbled_deepslate",
@@ -278,7 +276,7 @@
       ]
     },
     {
-      "triggers": ["туф", "туфа"],
+      "triggers": ["туф"],
       "blocks": [
         "minecraft:chiseled_tuff",
         "minecraft:polished_tuff",
@@ -286,7 +284,7 @@
       ]
     },
     {
-      "triggers": ["кальцит", "кальцита"],
+      "triggers": ["кальцит"],
       "blocks": [
         "minecraft:calcite",
         "minecraft:polished_calcite",
@@ -306,22 +304,18 @@
     {
       "triggers": [
         "капельник",
-        "капельника",
         "капельниковый камень",
         "сталактит",
         "сталагмит",
         "капельный камень",
-        "каменный шип",
-        "каменные шипы"
+        "шип"
       ],
       "blocks": ["minecraft:dripstone_block", "minecraft:pointed_dripstone"]
     },
     {
       "triggers": [
         "аметист",
-        "аметиста",
         "кристалл",
-        "кристаллы",
         "аметистовый"
       ],
       "blocks": [
@@ -353,15 +347,15 @@
       "blocks": ["minecraft:bedrock"]
     },
     {
-      "triggers": ["вода", "воды", "воду"],
+      "triggers": ["вода"],
       "blocks": ["minecraft:water"]
     },
     {
-      "triggers": ["лава", "лавы", "лаву"],
+      "triggers": ["лава"],
       "blocks": ["minecraft:lava"]
     },
     {
-      "triggers": ["лёд", "льда"],
+      "triggers": ["лед"],
       "blocks": [
         "minecraft:ice",
         "minecraft:packed_ice",
@@ -378,7 +372,7 @@
       ]
     },
     {
-      "triggers": ["снег", "снега"],
+      "triggers": ["снег"],
       "blocks": [
         "minecraft:snow_block",
         "minecraft:snow",
@@ -392,9 +386,7 @@
     {
       "triggers": [
         "бревно",
-        "бревна",
         "дерево",
-        "дерева",
         "древесина"
       ],
       "blocks": [
@@ -411,9 +403,7 @@
         "minecraft:dark_oak_wood",
         "minecraft:jungle_log",
         "minecraft:jungle_wood",
-        "minecraft:mangrove_leaves",
         "minecraft:mangrove_log",
-        "minecraft:mangrove_planks",
         "minecraft:mangrove_wood",
         "minecraft:oak_log",
         "minecraft:oak_wood",
@@ -452,7 +442,7 @@
       ]
     },
     {
-      "triggers": ["доски", "доска", "досок"],
+      "triggers": ["доски"],
       "blocks": [
         "minecraft:oak_planks",
         "minecraft:spruce_planks",
@@ -469,7 +459,7 @@
       ]
     },
     {
-      "triggers": ["листва", "листья", "листьев", "лист"],
+      "triggers": ["листва", "листья"],
       "blocks": [
         "minecraft:acacia_leaves",
         "minecraft:azalea_leaves",
@@ -489,7 +479,7 @@
       ]
     },
     {
-      "triggers": ["мох", "мха", "моховой"],
+      "triggers": ["мох", "моховой"],
       "blocks": [
         "minecraft:moss_block",
         "minecraft:moss_carpet",
@@ -498,7 +488,7 @@
       ]
     },
     {
-      "triggers": ["стекло", "стекла", "витраж", "цветная стеклянная панель"],
+      "triggers": ["стекло", "витраж", "цветная стеклянная панель"],
       "blocks": [
         "minecraft:glass",
         "minecraft:glass_pane",
@@ -538,7 +528,7 @@
       ]
     },
     {
-      "triggers": ["шерсть", "шерсти"],
+      "triggers": ["шерсть"],
       "blocks": [
         "minecraft:white_wool",
         "minecraft:orange_wool",
@@ -559,11 +549,11 @@
       ]
     },
     {
-      "triggers": ["обсидиан", "обсидиановый блок", "обсидиана"],
+      "triggers": ["обсидиан", "обсидиановый блок"],
       "blocks": ["minecraft:obsidian", "minecraft:crying_obsidian"]
     },
     {
-      "triggers": ["уголь", "угля", "угольная руда"],
+      "triggers": ["уголь", "угольная руда"],
       "blocks": [
         "minecraft:coal_ore",
         "minecraft:deepslate_coal_ore",
@@ -571,7 +561,7 @@
       ]
     },
     {
-      "triggers": ["железо", "железа", "железная руда"],
+      "triggers": ["железо", "железная руда"],
       "blocks": [
         "minecraft:deepslate_iron_ore",
         "minecraft:iron_block",
@@ -580,7 +570,7 @@
       ]
     },
     {
-      "triggers": ["медь", "меди", "медная руда"],
+      "triggers": ["медь", "медная руда"],
       "blocks": [
         "minecraft:copper_ore",
         "minecraft:deepslate_copper_ore",
@@ -588,7 +578,7 @@
       ]
     },
     {
-      "triggers": ["золото", "золота", "золотая руда"],
+      "triggers": ["золото", "золотая руда"],
       "blocks": [
         "minecraft:deepslate_gold_ore",
         "minecraft:gold_block",
@@ -602,9 +592,6 @@
         "алмаз",
         "алмазик",
         "алмазики",
-        "алмаза",
-        "алмазы",
-        "алмазов",
         "алмазная руда"
       ],
       "blocks": [
@@ -616,9 +603,6 @@
     {
       "triggers": [
         "изумруд",
-        "изумруда",
-        "изумруды",
-        "изумрудов",
         "изумрудная руда"
       ],
       "blocks": [
@@ -628,7 +612,7 @@
       ]
     },
     {
-      "triggers": ["лазурит", "лазурита", "лазуритовая руда"],
+      "triggers": ["лазурит", "лазуритовая руда"],
       "blocks": [
         "minecraft:lapis_ore",
         "minecraft:deepslate_lapis_ore",
@@ -645,7 +629,6 @@
         "редстоуновый провод",
         "редстоуна",
         "красный камень",
-        "красного камня",
         "руда красного камня",
         "красная пыль"
       ],
@@ -657,7 +640,7 @@
       ]
     },
     {
-      "triggers": ["кварц", "кварца", "кварцевый блок"],
+      "triggers": ["кварц", "кварцевый блок"],
       "blocks": [
         "minecraft:nether_quartz_ore",
         "minecraft:quartz_block",
@@ -668,9 +651,7 @@
     },
     {
       "triggers": [
-        "древние обломки",
         "обломки",
-        "обломков",
         "незерит",
         "незеритовый"
       ],
@@ -679,9 +660,7 @@
     {
       "triggers": [
         "песок душ",
-        "песка душ",
         "почва душ",
-        "почвы душ",
         "земля душ"
       ],
       "blocks": [
@@ -691,7 +670,7 @@
       ]
     },
     {
-      "triggers": ["базальт", "базальта"],
+      "triggers": ["базальт"],
       "blocks": [
         "minecraft:basalt",
         "minecraft:polished_basalt",
@@ -699,7 +678,7 @@
       ]
     },
     {
-      "triggers": ["чернокамень", "чернокамня", "чёрный камень"],
+      "triggers": ["чернокамень", "чернокамня", "черный камень"],
       "blocks": [
         "minecraft:blackstone",
         "minecraft:polished_blackstone",
@@ -711,17 +690,16 @@
         "светокамень",
         "светокамня",
         "светящийся камень",
-        "светящегося камня",
         "глоустоун"
       ],
       "blocks": ["minecraft:glowstone"]
     },
     {
-      "triggers": ["магма", "магмы", "магмовый блок"],
+      "triggers": ["магма", "магмовый блок"],
       "blocks": ["minecraft:magma_block"]
     },
     {
-      "triggers": ["багровый", "багровая", "багровое", "багрового", "багровые"],
+      "triggers": ["багровый"],
       "blocks": [
         "minecraft:crimson_hyphae",
         "minecraft:crimson_nylium",
@@ -732,7 +710,7 @@
       ]
     },
     {
-      "triggers": ["искажённый", "искажённая", "искажённого"],
+      "triggers": ["искаженный"],
       "blocks": [
         "minecraft:stripped_warped_hyphae",
         "minecraft:stripped_warped_stem",
@@ -743,11 +721,11 @@
       ]
     },
     {
-      "triggers": ["камень края", "камня края", "эндстоун", "энд стоун"],
+      "triggers": ["камень края", "эндстоун", "энд стоун"],
       "blocks": ["minecraft:end_stone", "minecraft:end_stone_bricks"]
     },
     {
-      "triggers": ["пурпур", "пурпура", "пурпурный"],
+      "triggers": ["пурпур", "пурпурный"],
       "blocks": ["minecraft:purpur_block", "minecraft:purpur_pillar"]
     },
     {
@@ -759,7 +737,7 @@
       "blocks": ["minecraft:chorus_plant", "minecraft:chorus_flower"]
     },
     {
-      "triggers": ["факел", "факела", "факелы", "факелов"],
+      "triggers": ["факел"],
       "blocks": [
         "minecraft:copper_torch",
         "minecraft:copper_wall_torch",
@@ -774,14 +752,9 @@
     {
       "triggers": [
         "фонарь",
-        "фонаря",
-        "фонари",
         "фонарик",
         "светильник",
-        "светильника",
-        "светильники",
         "лампа",
-        "лампы",
         "лампочка",
         "froglight",
         "фроглайт"
@@ -815,7 +788,7 @@
       ]
     },
     {
-      "triggers": ["сундук", "сундука", "сундуки", "бочка", "бочку", "ящик"],
+      "triggers": ["сундук", "бочка", "ящик"],
       "blocks": [
         "minecraft:barrel",
         "minecraft:black_shulker_box",
@@ -844,8 +817,6 @@
       "triggers": [
         "печь",
         "печка",
-        "печку",
-        "печи",
         "плавильня",
         "коптильня",
         "плавильная печь"
@@ -859,7 +830,6 @@
     {
       "triggers": [
         "верстак",
-        "верстака",
         "стол"
       ],
       "blocks": [
@@ -870,7 +840,7 @@
       ]
     },
     {
-      "triggers": ["наковальня", "наковальни", "наковальню"],
+      "triggers": ["наковальня"],
       "blocks": [
         "minecraft:anvil",
         "minecraft:chipped_anvil",
@@ -878,7 +848,7 @@
       ]
     },
     {
-      "triggers": ["кровать", "кровати", "постель"],
+      "triggers": ["кровать", "постель"],
       "blocks": [
         "minecraft:black_bed",
         "minecraft:blue_bed",
@@ -900,7 +870,7 @@
       ]
     },
     {
-      "triggers": ["книжная полка", "книжной полки", "книжный шкаф", "полка"],
+      "triggers": ["полка", "книжный шкаф"],
       "blocks": [
         "minecraft:acacia_shelf",
         "minecraft:bamboo_shelf",
@@ -920,33 +890,29 @@
       ]
     },
     {
-      "triggers": ["поршень", "поршня", "поршни"],
+      "triggers": ["поршень"],
       "blocks": ["minecraft:piston", "minecraft:sticky_piston"]
     },
     {
-      "triggers": ["наблюдатель", "наблюдателя"],
+      "triggers": ["наблюдатель"],
       "blocks": ["minecraft:observer"]
     },
     {
       "triggers": [
         "раздатчик",
-        "раздатчика",
         "выбрасыватель",
-        "выбрасывателя",
         "диспенсер",
         "дроппер"
       ],
       "blocks": ["minecraft:dispenser", "minecraft:dropper"]
     },
     {
-      "triggers": ["воронка", "воронки", "воронку", "хоппер"],
+      "triggers": ["воронка", "хоппер"],
       "blocks": ["minecraft:hopper"]
     },
     {
       "triggers": [
         "рельсы",
-        "рельс",
-        "рельса",
         "железная дорога",
         "электрорельсы"
       ],
@@ -964,7 +930,6 @@
         "тэ эн тэ",
         "ти эн ти",
         "тэ н тэ",
-        "динамита",
         "тротил"
       ],
       "blocks": ["minecraft:tnt"]
@@ -978,15 +943,12 @@
       ]
     },
     {
-      "triggers": ["губка", "губки", "губку"],
+      "triggers": ["губка"],
       "blocks": ["minecraft:sponge", "minecraft:wet_sponge"]
     },
     {
       "triggers": [
-        "коралл",
-        "коралла",
-        "кораллы",
-        "кораллов"
+        "коралл"
       ],
       "blocks": [
         "minecraft:brain_coral",
@@ -1012,7 +974,7 @@
       ]
     },
     {
-      "triggers": ["ламинария", "ламинарии", "водоросли", "водорослей", "келп"],
+      "triggers": ["ламинария", "водоросли", "келп"],
       "blocks": [
         "minecraft:kelp",
         "minecraft:kelp_plant",
@@ -1020,7 +982,7 @@
       ]
     },
     {
-      "triggers": ["тыква", "тыквы", "тыкву"],
+      "triggers": ["тыква"],
       "blocks": [
         "minecraft:attached_pumpkin_stem",
         "minecraft:carved_pumpkin",
@@ -1030,7 +992,7 @@
       ]
     },
     {
-      "triggers": ["арбуз", "арбуза", "арбузы"],
+      "triggers": ["арбуз"],
       "blocks": [
         "minecraft:attached_melon_stem",
         "minecraft:melon",
@@ -1038,26 +1000,25 @@
       ]
     },
     {
-      "triggers": ["сено", "сена", "стог", "пшено", "пшеница"],
+      "triggers": ["сено", "стог", "пшено", "пшеница"],
       "blocks": ["minecraft:hay_block"]
     },
     {
-      "triggers": ["кактус", "кактуса", "кактусы"],
+      "triggers": ["кактус"],
       "blocks": ["minecraft:cactus", "minecraft:cactus_flower"]
     },
     {
-      "triggers": ["бамбук", "бамбука"],
+      "triggers": ["бамбук"],
       "blocks": ["minecraft:bamboo", "minecraft:bamboo_mosaic"]
     },
     {
       "triggers": [
-        "тростник",
-        "тростника"
+        "тростник"
       ],
       "blocks": ["minecraft:sugar_cane"]
     },
     {
-      "triggers": ["кирпич", "кирпичи", "кирпича", "кирпичей", "глубинносланцевый плитняк"],
+      "triggers": ["кирпич", "глубинносланцевый плитняк"],
       "blocks": [
         "minecraft:bricks",
         "minecraft:chiseled_nether_bricks",
@@ -1093,8 +1054,6 @@
     {
       "triggers": [
         "терракота",
-        "терракоты",
-        "терракот",
         "керамика"
       ],
       "blocks": [
@@ -1134,7 +1093,7 @@
       ]
     },
     {
-      "triggers": ["бетон", "бетона", "цемент"],
+      "triggers": ["бетон", "цемент"],
       "blocks": [
         "minecraft:black_concrete",
         "minecraft:black_concrete_powder",
@@ -1191,7 +1150,7 @@
       ]
     },
     {
-      "triggers": ["дверь", "двери"],
+      "triggers": ["дверь"],
       "blocks": [
         "minecraft:acacia_door",
         "minecraft:bamboo_door",
@@ -1322,7 +1281,7 @@
       ]
     },
     {
-      "triggers": ["нажимная плита", "нажимная пластина", "плита"],
+      "triggers": ["нажимная пластина", "плита"],
       "blocks": [
         "minecraft:acacia_pressure_plate",
         "minecraft:bamboo_pressure_plate",
@@ -1479,7 +1438,7 @@
       ]
     },
     {
-      "triggers": ["ступени", "ступеньки", "ступенька"],
+      "triggers": ["ступени", "ступеньки"],
       "blocks": [
         "minecraft:acacia_stairs",
         "minecraft:andesite_stairs",
@@ -1615,9 +1574,6 @@
     {
       "triggers": [
         "цветок",
-        "цветы",
-        "цветка",
-        "цветов",
         "одуванчик",
         "мак",
         "ромашка",
@@ -1793,7 +1749,7 @@
     { "triggers": ["костный блок"], "blocks": ["minecraft:bone_block"] },
     { "triggers": ["зельеварка"], "blocks": ["minecraft:brewing_stand"] },
     {
-      "triggers": ["гриб", "грибы", "гриба", "грибов"],
+      "triggers": ["гриб"],
       "blocks": [
         "minecraft:brown_mushroom",
         "minecraft:brown_mushroom_block",
@@ -1816,7 +1772,7 @@
       ]
     },
     {
-      "triggers": ["торт"],
+      "triggers": ["торт", "торт со свечой"],
       "blocks": [
         "minecraft:cake",
         "minecraft:candle_cake",
@@ -1875,7 +1831,7 @@
       ]
     },
     {
-      "triggers": ["лоза", "лозы", "лиана"],
+      "triggers": ["лоза", "лиана"],
       "blocks": [
         "minecraft:cave_vines",
         "minecraft:cave_vines_plant",
@@ -1905,7 +1861,7 @@
       ]
     },
     {
-      "triggers": ["руда", "руды"],
+      "triggers": ["руда"],
       "blocks": [
         "minecraft:coal_ore",
         "minecraft:copper_ore",
@@ -2051,7 +2007,7 @@
       ]
     },
     {
-      "triggers": ["корни", "корней", "корень"],
+      "triggers": ["корни"],
       "blocks": [
         "minecraft:crimson_roots",
         "minecraft:hanging_roots",
@@ -2079,7 +2035,7 @@
     { "triggers": ["ваза"], "blocks": ["minecraft:decorated_pot"] },
     { "triggers": ["тропинка"], "blocks": ["minecraft:dirt_path"] },
     {
-      "triggers": ["яйцо", "яйца", "яиц", "яйцом"],
+      "triggers": ["яйцо"],
       "blocks": [
         "minecraft:dragon_egg",
         "minecraft:sniffer_egg",
@@ -2112,7 +2068,7 @@
       "blocks": ["minecraft:fern", "minecraft:large_fern"]
     },
     {
-      "triggers": ["лодка", "лодки", "лодку"],
+      "triggers": ["лодка"],
       "mobs": [
         "minecraft:acacia_boat",
         "minecraft:bamboo_boat",
@@ -2143,7 +2099,7 @@
     { "triggers": ["цветочный горшок"], "blocks": ["minecraft:flower_pot"] },
     { "triggers": ["точило"], "blocks": ["minecraft:grindstone"] },
     { "triggers": ["навершие булавы"], "blocks": ["minecraft:heavy_core"] },
-    { "triggers": ["блок меда", "мед"], "blocks": ["minecraft:honey_block"] },
+    { "triggers": ["мед"], "blocks": ["minecraft:honey_block"] },
     {
       "triggers": ["соты"],
       "blocks": ["minecraft:honeycomb_block"]
@@ -2187,14 +2143,14 @@
       "blocks": ["minecraft:mangrove_propagule"]
     },
     {
-      "triggers": ["портал незера", "портал"],
+      "triggers": ["портал"],
       "blocks": ["minecraft:nether_portal"]
     },
     {
       "triggers": ["незерские ростки"],
       "blocks": ["minecraft:nether_sprouts"]
     },
-    { "triggers": ["незерский нарост", "бородавка", "бородавки"], "blocks": ["minecraft:nether_wart"] },
+    { "triggers": ["незерский нарост", "бородавка"], "blocks": ["minecraft:nether_wart"] },
     { "triggers": ["нотный блок"], "blocks": ["minecraft:note_block"] },
     {
       "triggers": ["дуб"],
@@ -2243,7 +2199,7 @@
     { "triggers": ["картофель"], "blocks": ["minecraft:potatoes"] },
     { "triggers": ["активная сера"], "blocks": ["minecraft:potent_sulfur"] },
     {
-      "triggers": ["цветок в горшке", "цветы в горшке", "горшок"],
+      "triggers": ["цветок в горшке", "горшок"],
       "blocks": [
         "minecraft:potted_acacia_sapling",
         "minecraft:potted_allium",
@@ -2287,7 +2243,7 @@
       ]
     },
     {
-      "triggers": ["редстоуновый повторитель", "повторитель"],
+      "triggers": ["повторитель"],
       "blocks": ["minecraft:repeater"]
     },
     { "triggers": ["смоляной блок"], "blocks": ["minecraft:resin_block"] },
@@ -2322,7 +2278,7 @@
       ]
     },
     {
-      "triggers": ["блок слизи", "слизь", "слайм", "слизневый блок"],
+      "triggers": ["слизь", "слайм", "слизневый блок"],
       "blocks": ["minecraft:slime_block"]
     },
     {
@@ -2367,7 +2323,7 @@
     { "triggers": ["хранилище"], "blocks": ["minecraft:vault"] },
     { "triggers": ["ростки пшеницы"], "blocks": ["minecraft:wheat"] },
     {
-      "triggers": ["цепь", "цепи", "цепочка", "цепочку"],
+      "triggers": ["цепь", "цепочка"],
       "blocks": ["minecraft:chain", "minecraft:iron_chain"]
     },
     {
