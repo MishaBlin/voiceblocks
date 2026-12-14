@@ -66,6 +66,21 @@ Before Stage 1:
 
 Source: https://alphacephei.com/vosk/models
 
+Verified version note: `alphacep/vosk-model-ru` **0.54** is a Zipformer2
+transducer (k2-fsa/icefall), and its `am-onnx/` weights are byte-identical
+to `sherpa-onnx-zipformer-ru-2025-04-20` (encoder `0ff52b2a…`, 261,058,126 B;
+decoder `db0f0a5a…`; joiner `7832fdbd…`). The pre-0.54 HF revision already
+was Zipformer2 with different encoder weights (`dd91a428…`, 259,207,382 B)
+and identical `bpe.model`/`tokens.txt`; whether it is byte-identical to the
+`vosk-model-ru-0.42` archive above is **not verified** (archive not hashed).
+The 0.42-vs-0.54 pin therefore decides whether a sherpa comparison is a
+weights revision plus a runtime swap, or a pure runtime swap (Section 6).
+
+> **Argument (review):** bump this pin to 0.54 before Stage 1 and rerun the
+> baseline on it. That makes the Stage-2 sherpa-KWS comparison (Section 6)
+> a clean decoding-only A/B on identical weights. If accepted, replace the
+> 0.42 bullet above; do not mix 0.42 and 0.54 inside Stage 1.
+
 ## 3. Test conditions
 
 All results that decide the winner use the production-shaped setup:
@@ -211,16 +226,56 @@ Candidates, in order:
 
 1. **GigaAM-v4 RNN-T** — Russian streaming model.
    https://github.com/salute-developers/GigaAM
-   Verify first: how chunking works in its API, and whether chunk size is
-   a real parameter we can set.
+   Streaming API (verified upstream): `load_model("v4_rnnt", streaming=True,
+   future_context_ms=160|320|640)` with `transcribe_partial()` per audio
+   packet; ONNX streaming export exists. Chunk/future-context is one of
+   those fixed values, not a free parameter, and the future context is an
+   algorithmic latency floor added before decoding starts — count it in
+   onset-to-detection latency. No native keyword-spotting/constrained
+   decoding mode; detection remains partials + Stage-1 dictionary.
+
+   > **Argument (review):** treat GigaAM as an acoustic-quality probe, not
+   > a detection-approach probe. It is the only Stage-2 candidate with
+   > genuinely different acoustic training, so it can plausibly move the
+   > miss budget; it cannot fix a false-activation failure, since early
+   > partial emission is kept. Gate the full run on a 10-minute smoke test
+   > at `future_context_ms=160` on the 4-CPU limit showing RTF < 1.0 —
+   > unverified: the family is 220–780M parameters, PyTorch-first, and may
+   > never reach real-time in our conditions regardless of quality.
+
 2. **sherpa-onnx Zipformer Russian** (`sherpa-onnx-zipformer-ru-2025-04-20`,
    including the INT8 variant) — streaming-capable ONNX runtime.
    https://github.com/k2-fsa/sherpa-onnx
-   Note: the current spec draft describes this as an export of a Vosk
-   model; verify that claim. If true, treat it as a runtime comparison,
-   not a new acoustic model.
-3. **Vosk small** (`vosk-model-small-ru-0.22`) — already available; include
-   only as a speed/quality tradeoff reference.
+   Verified: this is **not a new acoustic model**. Its fp32
+   encoder/decoder/joiner are byte-identical to `vosk-model-ru` 0.54
+   `am-onnx/` (hashes in Section 2); sherpa-onnx repackages the same
+   Zipformer2 transducer. With the Section 2 pin at 0.42 it is a newer
+   same-lineage revision plus a runtime change; at 0.54 it is a pure
+   runtime/decoding swap. Run it as two distinct pipelines:
+
+   - **2a. sherpa-as-ASR:** streaming partials + best Stage-1 dictionary,
+     as in the closing paragraph below. Reference only — detection
+     approach is identical to the Stage-1 winner.
+   - **2b. sherpa native keyword spotting:** `KeywordSpotter` with a
+     keywords file built from all 594 triggers (`sherpa-onnx-cli
+     text2token --tokens-type bpe --bpe-model bpe.model`), emission on
+     keyword trigger instead of post-hoc text matching. This is the
+     sherpa analogue of pipeline 1D, and the only Stage-2 pipeline that
+     tests a different detection approach.
+
+   > **Argument (review):** add 2b as a distinct Stage-2 pipeline and
+   > demote 2a to reference. 2b replaces the post-hoc dictionary with
+   > decoder-side constraints (per-keyword boosting score and trigger
+   > threshold), so the "reuse best Stage-1 dictionary" rule below does
+   > not apply to it — its dictionary *is* the keywords file. Open risks
+   > to measure, not assume: no pretrained Russian KWS model exists (the
+   > RU ASR transducer must be repurposed; its API accepts plain
+   > encoder/decoder/joiner + `bpe.model` + `tokens.txt`, but KWS-trained
+   > behaviour is not guaranteed), the fp32 encoder is 261 MB (prefer
+   > INT8), and a 594-keyword beam may prune true paths at the default
+   > `max_active_paths=4`. Per-keyword threshold/boosting is inherent to
+   > KWS triggering, not the Section 5 stability-window ablation — but
+   > report any sweep against the same ≤1/hour budget.
 
 For each Stage 2 model, reuse the best Stage 1 dictionary strategy where
 the model supports it, with immediate emission as the headline
